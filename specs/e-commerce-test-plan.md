@@ -2,7 +2,7 @@
 
 ## Application Overview
 
-Functional test plan for the practice e-commerce application at https://www.saucedemo.com/ (baseURL in playwright.config.ts). Login offers six usernames and the shared password secret_sauce. Tests use a fresh browser context and empty cart unless stated otherwise. The ```STANDARD USER``` account is the baseline; special-account scenarios intentionally exercise the same critical flows to reveal account-specific behavior. Run each test independently and record any mismatch from its expected result as a defect.
+Functional test plan for the practice e-commerce application at https://www.saucedemo.com/ (baseURL in playwright.config.ts). Login offers six usernames and a shared password supplied through environment variables. Tests use a fresh browser context and empty cart unless stated otherwise. The ```STANDARD USER``` account is the baseline; special-account scenarios intentionally exercise the same critical flows to reveal account-specific behavior. Run each test independently and record any mismatch from its expected result as a defect.
 
 ## Test Scenarios
 
@@ -150,7 +150,7 @@ Functional test plan for the practice e-commerce application at https://www.sauc
 **File:** `tests/accounts/problem-user-catalog.spec.ts`
 
 **Steps:**
-  1. Start in a fresh browser context, log in as problem_user with secret_sauce, and open the Products page.
+  1. Start in a fresh browser context, log in as ```PROBLEM USER``` with valid credentials, and open the Products page.
     - expect: Login succeeds and the inventory is displayed.
   2. For each displayed product, compare its name, image, and price with its product detail page; then return to the inventory.
     - expect: Each image, name, price, and detail page refer to the same product.
@@ -163,7 +163,7 @@ Functional test plan for the practice e-commerce application at https://www.sauc
 **File:** `tests/accounts/error-user-cart.spec.ts`
 
 **Steps:**
-  1. Start in a fresh browser context, log in as error_user with secret_sauce, and open the Products page.
+  1. Start in a fresh browser context, log in as ```ERROR USER``` with valid credentials, and open the Products page.
     - expect: Login succeeds and the inventory is displayed.
   2. Add two distinct products, then remove one of them.
     - expect: Each action affects only the intended product.
@@ -178,7 +178,7 @@ Functional test plan for the practice e-commerce application at https://www.sauc
 **Steps:**
   1. Start in a fresh browser context and open the configured baseURL.
     - expect: The login form is interactive.
-  2. Enter performance_glitch_user and secret_sauce, submit Login, and wait using the application's normal navigation/load conditions rather than a fixed sleep.
+  2. Enter ```PERFORMANCE GLITCH USER``` valid credentials, submit Login, and wait using the application's normal navigation/load conditions rather than a fixed sleep.
     - expect: The Products page eventually loads within the test's configured timeout.
     - expect: The resulting page is usable and the login flow does not end in an error state.
 
@@ -187,7 +187,7 @@ Functional test plan for the practice e-commerce application at https://www.sauc
 **File:** `tests/accounts/visual-user-layout.spec.ts`
 
 **Steps:**
-  1. Start in a fresh browser context, log in as visual_user with secret_sauce, and open the Products page at the configured desktop viewport.
+  1. Start in a fresh browser context, log in as ```VISUAL USER``` with valid credentials, and open the Products page at the configured desktop viewport.
     - expect: The inventory, product names, prices, sort control, menu, and cart are visible and usable.
     - expect: Any account-specific visual difference from the ```STANDARD USER``` baseline is recorded.
   2. Open a product detail page, add the product, and open the cart.

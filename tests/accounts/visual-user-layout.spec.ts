@@ -1,0 +1,47 @@
+import { test, expect } from '@playwright/test';
+import { login, logout, openCart, openProduct, product } from '../helpers/shop';
+
+test.describe('Credential-specific workflow coverage', () => {
+  test('Visual user product layout matches the standard account', async ({ page }) => {
+    const layout = () => page.getByTestId('inventory-item').evaluateAll(cards => cards.map(card => {
+      const cardRect = card.getBoundingClientRect();
+      const position = (selector: string) => {
+        const element = card.querySelector(selector);
+        if (!element) throw new Error(`Missing product element: ${selector}`);
+        const rect = element.getBoundingClientRect();
+        return [Math.round(rect.x - cardRect.x), Math.round(rect.y - cardRect.y)];
+      };
+      const title = card.querySelector('[data-test="inventory-item-name"]');
+      if (!title) throw new Error('Missing product title');
+      return {
+        name: title.textContent,
+        image: position('img'),
+        title: position('[data-test="inventory-item-name"]'),
+        titleAlignment: getComputedStyle(title).textAlign,
+        price: position('[data-test="inventory-item-price"]'),
+      };
+    }));
+
+    await login(page, 'STANDARD_USER');
+    const baseline = await layout();
+    await logout(page);
+    await login(page, 'VISUAL_USER');
+    expect(await layout()).toEqual(baseline);
+  });
+
+  test('Visual user shopping flow remains usable', async ({ page }) => {
+    const name = 'Sauce Labs Backpack';
+    await login(page, 'VISUAL_USER');
+    await expect(page.getByRole('combobox', { name: 'Sort products' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open Menu' })).toBeVisible();
+    await expect(page.getByTestId('shopping-cart-link')).toBeVisible();
+    const card = product(page, name);
+    await expect(card.getByTestId('inventory-item-price')).toBeVisible();
+    await expect(card.locator('img')).toBeVisible();
+    await openProduct(page, name);
+    await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
+    await page.getByRole('button', { name: 'Add to cart' }).click();
+    await openCart(page);
+    await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
+  });
+});

@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+import { login, logout, openCart, openProduct, product } from '../helpers/shop';
+
+test.describe('Credential-specific workflow coverage', () => {
+  test('Problem user catalog data matches product details', async ({ page }) => {
+    await login(page, 'STANDARD_USER');
+    const cards = page.getByTestId('inventory-item');
+    const baseline = await cards.evaluateAll(items => items.map(item => ({
+      name: item.querySelector('[data-test="inventory-item-name"]')?.textContent?.trim(),
+      price: item.querySelector('[data-test="inventory-item-price"]')?.textContent?.trim(),
+      image: item.querySelector('img')?.getAttribute('src'),
+    })));
+    expect(baseline).toHaveLength(6);
+    await logout(page);
+    await login(page, 'PROBLEM_USER');
+
+    for (const expected of baseline) {
+      expect(expected.name).toBeTruthy();
+      expect(expected.price).toBeTruthy();
+      expect(expected.image).toBeTruthy();
+      const name = expected.name ?? '';
+      const card = product(page, name);
+      await expect(card.getByTestId('inventory-item-price')).toHaveText(expected.price ?? '');
+      await expect(card.locator('img')).toHaveAttribute('src', expected.image ?? '');
+      await openProduct(page, name);
+      await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
+      await expect(page.getByTestId('inventory-item-price')).toHaveText(expected.price ?? '');
+      await expect(page.locator('.inventory_details_img')).toHaveAttribute('src', expected.image ?? '');
+      await page.getByRole('button', { name: 'Back to products' }).click();
+    }
+    const selected = baseline[0];
+    await product(page, selected.name ?? '').getByRole('button', { name: 'Add to cart' }).click();
+    await openCart(page);
+    await expect(page.getByTestId('inventory-item-name')).toHaveText(selected.name ?? '');
+    await expect(page.getByTestId('inventory-item-price')).toHaveText(selected.price ?? '');
+    await expect(page.getByTestId('item-quantity')).toHaveText('1');
+  });
+});

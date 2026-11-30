@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+import { addProduct, login, openCart, product } from '../helpers/shop';
+
+test.describe('Credential-specific workflow coverage', () => {
+  test('Error user cart actions update the intended items', async ({ page }) => {
+    await login(page, 'ERROR_USER');
+    const first = 'Sauce Labs Backpack';
+    const second = 'Sauce Labs Bike Light';
+    const secondPrice = await product(page, second).getByTestId('inventory-item-price').innerText();
+    await addProduct(page, first);
+    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+    await addProduct(page, second);
+    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('2');
+    await product(page, first).getByRole('button', { name: 'Remove' }).click();
+    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+    await expect(product(page, first).getByRole('button', { name: 'Add to cart' })).toBeVisible();
+    await expect(product(page, second).getByRole('button', { name: 'Remove' })).toBeVisible();
+    await openCart(page);
+    await expect(page.getByTestId('inventory-item-name')).toHaveText(second);
+    await expect(page.getByTestId('inventory-item-price')).toHaveText(secondPrice);
+    await expect(page.getByTestId('item-quantity')).toHaveText('1');
+  });
+});

@@ -10,6 +10,14 @@ jobs:
   test:
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    env:
+      STANDARD_USER: ${{ secrets.STANDARD_USER }}
+      LOCKED_OUT_USER: ${{ secrets.LOCKED_OUT_USER }}
+      PROBLEM_USER: ${{ secrets.PROBLEM_USER }}
+      PERFORMANCE_GLITCH_USER: ${{ secrets.PERFORMANCE_GLITCH_USER }}
+      ERROR_USER: ${{ secrets.ERROR_USER }}
+      VISUAL_USER: ${{ secrets.VISUAL_USER }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -22,7 +30,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx test
+      run: npm test
     #  - uses: actions/upload-artifact@v4
     #    if: ${{ !cancelled() }}
     #    with:
