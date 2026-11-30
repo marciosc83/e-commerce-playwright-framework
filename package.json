@@ -1,0 +1,17 @@
+{
+  "name": "e-commerce-playwright-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "keywords": ["playwright", "e-commerce", "web testing", "test automation", "typescript", "github actions"],
+  "author": "Marcio Soares",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
