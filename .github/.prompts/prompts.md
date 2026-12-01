@@ -4,3 +4,11 @@
 - In the First page (Login page), the username and password fields are displayed, as wel as the Login (submit) button.
 - Also in the First page (Login page), there are a set of valid usernames that can be used and one single password. With these credentials, it' is possible to perform actions on this website.
 - Create a Test Plan file named ```e-commerce-test-plan.md``` in the specs directory explorying the different workflows with the different credentials available.
+
+## Test Generation Prompt Instructions
+- The Test Plan created looks good! 
+- Now create the Playwright automated test cases, considering the Test Plan's scope. 
+- Keep in mynd that the test user credential are stored locally in an .env file and in the remote repository, they will be stored as environment secrets.
+
+## Test Healing Prompt Instructions
+- Run the tests, analyze and debug, if necessary, any tests that fail for some reason and fix them.
