@@ -12,7 +12,10 @@ test.describe('Credential-specific workflow coverage', () => {
     await addProduct(page, second);
     await expect(page.getByTestId('shopping-cart-badge')).toHaveText('2');
     await product(page, first).getByRole('button', { name: 'Remove' }).click();
-    // The error account leaves the item in the cart instead of removing it.
+    /**
+     * The error account leaves the item in the cart instead of removing it, so the badge still shows 2.
+     * So in a real scenario, a bug would be reported for this behavior.
+    */
     await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
     await expect(product(page, first).getByRole('button', { name: 'Add to cart' })).toBeVisible();
     await expect(product(page, second).getByRole('button', { name: 'Remove' })).toBeVisible();

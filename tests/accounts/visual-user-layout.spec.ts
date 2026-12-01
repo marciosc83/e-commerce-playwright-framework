@@ -26,7 +26,10 @@ test.describe('Credential-specific workflow coverage', () => {
     const baseline = await layout();
     await logout(page);
     await login(page, 'VISUAL_USER');
-    // The visual account right-aligns some product titles unlike the standard account.
+    /** 
+     * The visual account right-aligns some product titles unlike the standard account.
+     * This is a known issue with the visual user account and in a real scenario, a bug would be reported for this behavior.
+     **/
     expect(await layout()).toEqual(baseline);
   });
 

@@ -21,7 +21,10 @@ test.describe('Credential-specific workflow coverage', () => {
       const name = expected.name ?? '';
       const card = product(page, name);
       await expect(card.getByTestId('inventory-item-price')).toHaveText(expected.price ?? '');
-      // The problem account shows a placeholder image instead of the selected product.
+      /**
+       * The problem account shows a placeholder image instead of the selected product.
+       * This is a known issue with the problem user account and in a real scenario, a bug would be reported for this behavior.
+       **/
       await expect(card.locator('img')).toHaveAttribute('src', expected.image ?? '');
       await openProduct(page, name);
       await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
