@@ -1,12 +1,9 @@
-import { test, expect } from '@playwright/test';
-import { login } from '../helpers/shop';
+import { test, expect } from '../fixtures/fixtures';
 
 test.describe('Catalog and cart workflows', () => {
-  test('Products can be sorted by each available order', async ({ page }) => {
-    await login(page, 'STANDARD_USER');
-    const names = page.getByTestId('inventory-item-name');
-    const prices = page.getByTestId('inventory-item-price');
-    const sort = page.getByRole('combobox', { name: 'Sort products' });
+  test('Products can be sorted by each available order', async ({ login, inventory }) => {
+    await login.loginAs('STANDARD_USER');
+    const { names, prices, sort } = inventory;
     await expect(names).toHaveCount(6);
     await expect(sort).toHaveValue('az');
     let values = await names.allTextContents();

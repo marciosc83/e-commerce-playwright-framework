@@ -12,3 +12,9 @@
 
 ## Test Healing Prompt Instructions
 - Run the tests, analyze and debug, if necessary, any tests that fail for some reason and fix them.
+
+## Comments
+- Add comments to all the test files (spec.ts files) to make the code easier to understand.
+
+## Page Object Model
+- Refactor the tests code by applying the Page Object Model pattern.

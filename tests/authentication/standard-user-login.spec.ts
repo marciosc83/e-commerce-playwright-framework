@@ -1,18 +1,17 @@
-import { test, expect } from '@playwright/test';
-import { login, logout } from '../helpers/shop';
+import { test, expect } from '../fixtures/fixtures';
 
 test.describe('Authentication and session workflows', () => {
-  test('Standard user can log in and log out', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('textbox', { name: 'Username' })).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Password' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
-    await login(page, 'STANDARD_USER');
-    await expect(page.getByText('Products', { exact: true })).toBeVisible();
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
-    await logout(page);
+  test('Standard user can log in and log out', async ({ login, inventory, header }) => {
+    await login.goto();
+    await expect(login.username).toBeVisible();
+    await expect(login.password).toBeVisible();
+    await expect(login.loginButton).toBeVisible();
+    await login.loginAs('STANDARD_USER');
+    await expect(inventory.heading).toBeVisible();
+    await expect(header.cartBadge).toHaveCount(0);
+    await header.logout();
     // Confirm logout also prevents direct access to an authenticated page.
-    await page.goto('/inventory.html');
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+    await inventory.goto();
+    await expect(login.loginButton).toBeVisible();
   });
 });

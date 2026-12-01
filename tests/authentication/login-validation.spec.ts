@@ -1,22 +1,20 @@
-import { test, expect } from '@playwright/test';
-import { requiredEnv } from '../helpers/shop';
+import { test, expect } from '../fixtures/fixtures';
+import { requiredEnv } from '../helpers/credentials';
 
 test.describe('Authentication and session workflows', () => {
-  test('Login rejects incomplete and invalid credentials', async ({ page }) => {
-    await page.goto('/');
+  test('Login rejects incomplete and invalid credentials', async ({ login }) => {
+    await login.goto();
     // Check required fields in the order enforced by the login form.
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page.getByTestId('error')).toContainText('Username is required');
+    await login.loginButton.click();
+    await expect(login.error).toContainText('Username is required');
 
-    await page.getByRole('textbox', { name: 'Username' }).fill(requiredEnv('STANDARD_USER'));
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page.getByTestId('error')).toContainText('Password is required');
+    await login.username.fill(requiredEnv('STANDARD_USER'));
+    await login.loginButton.click();
+    await expect(login.error).toContainText('Password is required');
 
     // Synthetic credentials exercise the invalid-login error without using a real account.
-    await page.getByRole('textbox', { name: 'Username' }).fill('invalid-test-user');
-    await page.getByRole('textbox', { name: 'Password' }).fill('invalid-test-password');
-    await page.getByRole('button', { name: 'Login' }).click();
-    await expect(page.getByTestId('error')).toContainText('Username and password do not match');
-    await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+    await login.submit('invalid-test-user', 'invalid-test-password');
+    await expect(login.error).toContainText('Username and password do not match');
+    await expect(login.loginButton).toBeVisible();
   });
 });

@@ -1,5 +1,9 @@
 ## Running the e-commerce tests
 
+The specs use page objects in `tests/pages` for page-specific locators and
+actions. `tests/fixtures/fixtures.ts` provides those objects to each test using its
+isolated Playwright page; account credentials remain in `tests/helpers`.
+
 Use Node.js 20.12 or newer and install dependencies with `npm ci`. Create a
 local `.env` file containing the following environment variable names (without
 committing their values): `STANDARD_USER`, `LOCKED_OUT_USER`, `PROBLEM_USER`,
