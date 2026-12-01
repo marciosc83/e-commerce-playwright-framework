@@ -18,3 +18,7 @@
 
 ## Page Object Model
 - Refactor the tests code by applying the Page Object Model pattern.
+
+## README
+- In the root folder, create a README.md file explaining this project. Make sure to include the context of the application under test, which is a simple web e-commerce (https://www.saucedemo.com/). 
+- Also, include the technologies used in the project such as: Typescript, Playwright, Playwright Agents, best practices (Page Object Model, fixtures), CI/CD Pipeline Workflows, among others.
