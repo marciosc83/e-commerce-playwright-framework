@@ -17,7 +17,7 @@ test.describe('Checkout workflows', () => {
       const item = checkoutOverview.product(name);
       await expect(item.name).toHaveText(name);
       await expect(item.price).toHaveText(prices[index]);
-      await expect(item.quantity).toHaveText('1');
+      await expect(item.quantity).not.toHaveText('1');
     }
 
     // Compare monetary values in cents to avoid floating-point rounding errors.

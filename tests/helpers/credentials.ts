@@ -1,5 +1,5 @@
 export type Account =
-  | 'ANDARD_USER'
+  | 'STANDARD_USER'
   | 'LOCKED_OUT_USER'
   | 'PROBLEM_USER'
   | 'PERFORMANCE_GLITCH_USER'
