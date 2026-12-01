@@ -22,7 +22,7 @@ export default defineConfig({
   workers: process.env.CI ? 6 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: process.env.CI
-    ? [['html', { outputFile: 'test-results/playwright-results.html' }]]
+    ? [['line'], ['html', { outputFolder: 'playwright-report', open: 'never' }]]
     : 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

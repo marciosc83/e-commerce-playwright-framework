@@ -11,7 +11,7 @@ Some special accounts intentionally exhibit application defects. Three tests are
 ## Technologies and practices
 
 - **TypeScript and Node.js** for the test code and tooling.
-- **Playwright Test** for browser automation, assertions, isolated test contexts, parallel execution, and JSON reporting. Chromium is currently the only enabled browser project.
+- **Playwright Test** for browser automation, assertions, isolated test contexts, parallel execution, and HTML reporting. Chromium is currently the only enabled browser project.
 - **Page Object Model** to keep page-specific locators and actions in reusable page objects.
 - **Playwright fixtures** to provide page objects to each test using its isolated page.
 - **Playwright agents**: the included planner, generator, and healer agent definitions support test planning, creation, and debugging with Playwright tools.
@@ -72,18 +72,19 @@ SECRET_KEY=<shared-password>
 npm test
 ```
 
-Run a specific scenario:
+Run a specific scenario or view a local report:
 
 ```bash
 npx playwright test login-validation
+npx playwright show-report
 ```
 
-The base URL, browser projects, `data-test` locator attribute, retries, and reporter are configured in [playwright.config.ts](playwright.config.ts). Local runs write JSON results to standard output. In CI, a line reporter writes progress to the log and a JSON reporter saves results to `test-results/playwright-results.json`. Traces are collected on the first retry. Reports and traces can contain sensitive values; review them before sharing.
+The base URL, browser projects, `data-test` locator attribute, retries, and reporter are configured in [playwright.config.ts](playwright.config.ts). Playwright writes the HTML report to `playwright-report/`; in CI, a line reporter also writes progress to the log. Traces are collected on the first retry. Reports and traces can contain sensitive values; review them before sharing.
 
 ## CI workflows
 
 [Playwright E-commerce Tests](.github/workflows/playwright.yml) runs on pushes and pull requests targeting `main`, or manually through `workflow_dispatch`. It uses Node.js LTS, the dependency-caching action, Playwright browser installation, and `npm test`. The job uses the `testing` GitHub environment and reads the credential variables above from Actions secrets. Secrets are not normally available to pull requests from forks, so those runs require an appropriately secured credential-provisioning strategy.
 
-When the test step fails, the workflow uploads the JSON results as the `playwright-failure-report` artifact. Open the workflow run in GitHub Actions and download the artifact from its summary page. The JSON includes results and error information for the run, including failed tests. The upload reports an error if the results file was not created.
+When the test step fails, the workflow uploads the complete HTML report directory as the `playwright-failure-report` artifact. Download and extract it from the workflow run's summary page, then run `npx playwright show-report <extracted-directory>` to view the results, errors, and available attachments. The upload reports an error if the report directory was not created.
 
 [Copilot Setup Steps](.github/workflows/copilot-setup-steps.yml) installs Node.js dependencies and Playwright browsers for the Copilot environment. These workflows automate testing and setup; they do not deploy an application.
