@@ -11,6 +11,7 @@ jobs:
   test:
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    environment: testing
     env:
       STANDARD_USER: ${{ secrets.STANDARD_USER }}
       LOCKED_OUT_USER: ${{ secrets.LOCKED_OUT_USER }}
