@@ -13,6 +13,7 @@ test.describe('Checkout workflows', () => {
     await expect(last).toBeVisible();
     await expect(postal).toBeVisible();
 
+    // Fill one field at a time to verify each required-field error.
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByTestId('error')).toContainText('First Name is required');
     await first.fill('Test');

@@ -9,6 +9,7 @@ test.describe('Authentication and session workflows', () => {
     await page.getByRole('button', { name: 'Login' }).click();
     await expect(page.getByTestId('error')).toContainText('locked out');
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+    // A direct inventory URL must not bypass the failed login.
     await page.goto('/inventory.html');
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
   });

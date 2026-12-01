@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import { login, logout, openCart, openProduct, product } from '../helpers/shop';
 
 test.describe('Credential-specific workflow coverage', () => {
+  // Disabled while the visual account changes the alignment of some product titles.
   test.fixme('Visual user product layout matches the standard account', async ({ page }) => {
+    // Compare positions relative to each card so scrolling does not affect the baseline.
     const layout = () => page.getByTestId('inventory-item').evaluateAll(cards => cards.map(card => {
       const cardRect = card.getBoundingClientRect();
       const position = (selector: string) => {
@@ -34,6 +36,7 @@ test.describe('Credential-specific workflow coverage', () => {
   });
 
   test('Visual user shopping flow remains usable', async ({ page }) => {
+    // Check that the visual account can still navigate and add an item to the cart.
     const name = 'Sauce Labs Backpack';
     await login(page, 'VISUAL_USER');
     await expect(page.getByRole('combobox', { name: 'Sort products' })).toBeVisible();

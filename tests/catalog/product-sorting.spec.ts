@@ -16,6 +16,7 @@ test.describe('Catalog and cart workflows', () => {
     values = await names.allTextContents();
     expect(values).toEqual([...values].sort().reverse());
 
+    // Parse prices as numbers; direction reverses the numeric comparator for descending order.
     for (const [option, direction] of [['lohi', 1], ['hilo', -1]] as const) {
       await sort.selectOption(option);
       const amounts = (await prices.allTextContents()).map(value => Number(value.replace('$', '')));

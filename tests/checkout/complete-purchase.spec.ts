@@ -5,6 +5,7 @@ test.describe('Checkout workflows', () => {
   test('Standard user completes a purchase', async ({ page }) => {
     await login(page, 'STANDARD_USER');
     const names = ['Sauce Labs Backpack', 'Sauce Labs Bike Light'];
+    // Preserve inventory prices for comparison with the checkout overview.
     const prices = await Promise.all(names.map(name => product(page, name).getByTestId('inventory-item-price').innerText()));
     for (const name of names) await addProduct(page, name);
     await checkout(page);
@@ -21,6 +22,7 @@ test.describe('Checkout workflows', () => {
       await expect(item.getByTestId('item-quantity')).toHaveText('1');
     }
 
+    // Compare monetary values in cents to avoid floating-point rounding errors.
     const parseMoney = (text: string) => {
       const match = text.match(/\$(\d+\.\d{2})/);
       expect(match).not.toBeNull();

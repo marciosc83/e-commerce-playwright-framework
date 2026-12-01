@@ -2,10 +2,12 @@ import { test, expect } from '@playwright/test';
 import { addProduct, login, openCart, product } from '../helpers/shop';
 
 test.describe('Credential-specific workflow coverage', () => {
+  // Disabled until the error account can remove an item from the cart.
   test.fixme('Error user cart actions update the intended items', async ({ page }) => {
     await login(page, 'ERROR_USER');
     const first = 'Sauce Labs Backpack';
     const second = 'Sauce Labs Bike Light';
+    // Capture the remaining item's price before changing the cart.
     const secondPrice = await product(page, second).getByTestId('inventory-item-price').innerText();
     await addProduct(page, first);
     await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');

@@ -2,8 +2,10 @@ import { test, expect } from '@playwright/test';
 import { login, logout, openCart, openProduct, product } from '../helpers/shop';
 
 test.describe('Credential-specific workflow coverage', () => {
+  // Disabled while the problem account displays incorrect product images.
   test.fixme('Problem user catalog data matches product details', async ({ page }) => {
     await login(page, 'STANDARD_USER');
+    // Use the standard account's catalog as the reference for the problem account.
     const cards = page.getByTestId('inventory-item');
     const baseline = await cards.evaluateAll(items => items.map(item => ({
       name: item.querySelector('[data-test="inventory-item-name"]')?.textContent?.trim(),
@@ -14,6 +16,7 @@ test.describe('Credential-specific workflow coverage', () => {
     await logout(page);
     await login(page, 'PROBLEM_USER');
 
+    // Compare each product across the inventory and detail views.
     for (const expected of baseline) {
       expect(expected.name).toBeTruthy();
       expect(expected.price).toBeTruthy();

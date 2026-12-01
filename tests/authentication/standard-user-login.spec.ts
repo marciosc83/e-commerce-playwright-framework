@@ -11,6 +11,7 @@ test.describe('Authentication and session workflows', () => {
     await expect(page.getByText('Products', { exact: true })).toBeVisible();
     await expect(page.getByTestId('shopping-cart-badge')).toHaveCount(0);
     await logout(page);
+    // Confirm logout also prevents direct access to an authenticated page.
     await page.goto('/inventory.html');
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
   });
